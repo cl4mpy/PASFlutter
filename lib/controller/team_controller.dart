@@ -7,21 +7,21 @@ class TeamController extends GetxController {
 
   var teamModel = Rxn<PremierLeagueModel>();
 
-  final RxList<PremierLeagueModel> listProduct = <PremierLeagueModel>[].obs;
+  final RxList<Team> listTeam = <Team>[].obs;
 
   @override
   void onInit() {
     super.onInit();
-    fetchProducts();
+    fetchTeams();
   }
 
   // Fetch API
-  Future<void> fetchProducts() async {
+  Future<void> fetchTeams() async {
     try {
       isLoading.value = true;
 
       final url = Uri.parse(
-        "https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php? l=English%20Premier%20League",
+        "https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=English%20Premier%20League",
       );
 
       final response = await http.get(url);
@@ -29,9 +29,7 @@ class TeamController extends GetxController {
       if (response.statusCode == 200) {
         teamModel.value = premierLeagueModelFromJson(response.body);
 
-        listProduct.assignAll(
-          teamModel.value!.teams,
-        );
+        listTeam.assignAll(teamModel.value!.teams);
       } else {
         Get.snackbar("Gagal", "Failed to connect to API!");
       }
@@ -43,12 +41,7 @@ class TeamController extends GetxController {
   }
 
   // Refresh API
-  Future<void> refreshProducts() async {
-    await fetchProducts();
-  }
-
-  // Delete Product
-  void deleteProduct(int index) {
-    listProduct.removeAt(index);
+  Future<void> refreshTeams() async {
+    await fetchTeams();
   }
 }

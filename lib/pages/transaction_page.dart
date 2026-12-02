@@ -177,69 +177,111 @@ class TransactionPage extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 26),
+            const SizedBox(height: 28),
+
+            const Text(
+              "Jumlah Pesanan",
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF18181B),
+              ),
+            ),
+
+            const SizedBox(height: 12),
 
             Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xFFE5E7EB)),
               ),
               child: Row(
                 children: [
+                  // Icon makanan
                   Container(
-                    width: 46,
-                    height: 46,
+                    width: 44,
+                    height: 44,
                     decoration: BoxDecoration(
                       color: const Color(0xFFF0F4FF),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
-                      Icons.storefront_outlined,
+                      Icons.shopping_bag_outlined,
                       color: Color(0xFF4F6BFF),
-                      size: 24,
+                      size: 22,
                     ),
                   ),
 
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 14),
 
+                  // Input jumlah
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          "Sold by",
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Color(0xFF90909A),
-                          ),
+                    child: TextField(
+                      controller: controller.txtJml,
+                      keyboardType: TextInputType.number,
+                      textAlign: TextAlign.left,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF18181B),
+                      ),
+                      decoration: const InputDecoration(
+                        hintText: "Jumlah",
+                        hintStyle: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFFA1A1AA),
                         ),
-
-                        const SizedBox(height: 3),
-
-                        Text(
-                          controller.seller,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF18181B),
-                          ),
-                        ),
-                      ],
+                        border: InputBorder.none,
+                        isDense: true,
+                        contentPadding: EdgeInsets.zero,
+                      ),
                     ),
                   ),
 
-                  const Icon(
-                    Icons.verified_rounded,
-                    color: Color(0xFF4F6BFF),
-                    size: 21,
+                  const SizedBox(width: 10),
+
+                  // Tombol minus
+                  IconButton(
+                    onPressed: () {
+                      int jumlah = int.tryParse(controller.txtJml.text) ?? 0;
+
+                      if (jumlah > 1) {
+                        controller.txtJml.text = (jumlah - 1).toString();
+                      }
+                    },
+                    style: IconButton.styleFrom(
+                      backgroundColor: const Color(0xFFF0F4FF),
+                      foregroundColor: const Color(0xFF4F6BFF),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    icon: const Icon(Icons.remove_rounded, size: 20),
+                  ),
+
+                  const SizedBox(width: 6),
+
+                  // Tombol plus
+                  IconButton(
+                    onPressed: () {
+                      int jumlah = int.tryParse(controller.txtJml.text) ?? 0;
+                      controller.txtJml.text = (jumlah + 1).toString();
+                    },
+                    style: IconButton.styleFrom(
+                      backgroundColor: const Color(0xFF4F6BFF),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    icon: const Icon(Icons.add_rounded, size: 20),
                   ),
                 ],
               ),
             ),
-
-            MyTextfield(myHint: "Input Nominal Makanan", radius: 10, txtController: controller.txtJml, obsecureText: false),
 
             const SizedBox(height: 380),
 
@@ -248,7 +290,7 @@ class TransactionPage extends StatelessWidget {
               height: 56,
               child: ElevatedButton(
                 onPressed: () {
-                  Get.snackbar("Error", "Saldo anda tidak cukup kids", );
+                  controller.Hitung();
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF4F6BFF),
@@ -260,10 +302,7 @@ class TransactionPage extends StatelessWidget {
                 ),
                 child: const Text(
                   "Buy Now",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                 ),
               ),
             ),

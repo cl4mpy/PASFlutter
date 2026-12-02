@@ -11,7 +11,9 @@ class Home extends StatelessWidget {
     final controller = Get.put(ListMakananController());
 
     return Scaffold(
+      backgroundColor: const Color(0xFFF6F7FB),
       appBar: AppBar(
+        backgroundColor: const Color(0xFFF6F7FB),
         title: const Text('Home Page'),
       ),
       body: Container(
