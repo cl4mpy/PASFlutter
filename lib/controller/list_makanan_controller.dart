@@ -44,7 +44,7 @@ class ListMakananController extends GetxController {
       seller: "ASUS ROG Official",
     ),
     MakananModel(
-      namaProduk: "Mie Ayam Bakso",
+      namaProduk: "Mie Ayam Daging Rabbani",
       harga: "Rp. 20.000",
       description:
           "Mie kenyal dengan topping ayam kecap, sawi hijau, dan 2 butir bakso sapi.",
@@ -71,22 +71,11 @@ class ListMakananController extends GetxController {
     ),
   ];
 
-  // Daftar produk yang ditampilkan di halaman.
   final RxList<MakananModel> listProduct = <MakananModel>[].obs;
 
   @override
   void onInit() {
     super.onInit();
-
-    // Isi daftar dengan data awal ketika controller dibuat.
-    listProduct.assignAll(initialProducts);
-  }
-
-  // Mengembalikan produk yang dihapus saat pull-to-refresh.
-  Future<void> refreshProducts() async {
-    await Future.delayed(
-      const Duration(seconds: 1),
-    );
 
     listProduct.assignAll(initialProducts);
   }

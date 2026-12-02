@@ -39,16 +39,13 @@ class TransactionController extends GetxController {
       return;
     }
 
-    // Mengubah harga menjadi angka
-    double hargaMakanan =
-        double.tryParse(harga.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
+    double hargaMakanan = double.tryParse(harga.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
 
-    // Perhitungan transaksi
+    // Hitungan
     double subtotal = hargaMakanan * jumlah;
     double ppn = subtotal * 0.05;
     double totalBayar = subtotal + ppn;
 
-    // Dialog pembayaran
     Get.dialog(
       Dialog(
         backgroundColor: Colors.white,
@@ -94,7 +91,6 @@ class TransactionController extends GetxController {
 
               const SizedBox(height: 25),
 
-              // Informasi makanan
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(15),
@@ -116,7 +112,6 @@ class TransactionController extends GetxController {
 
               const SizedBox(height: 20),
 
-              // Rincian pembayaran
               rincian("Subtotal", "Rp ${subtotal.toStringAsFixed(0)}"),
 
               const SizedBox(height: 10),
@@ -128,7 +123,6 @@ class TransactionController extends GetxController {
                 child: Divider(color: Color(0xFFE5E7EB)),
               ),
 
-              // Total pembayaran
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
@@ -232,8 +226,10 @@ class TransactionController extends GetxController {
 
   @override
   void onClose() {
+
     txtJml.dispose();
     txtHarga.dispose();
+
     super.onClose();
   }
 }
